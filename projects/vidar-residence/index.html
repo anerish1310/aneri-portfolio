@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vidar Residence, Aneri Shroff</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233b4a8c'/%3E%3Ctext x='31' y='45' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='40' fill='%23fbfaf6'%3Ea.%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Manrope:wght@400..700&family=Nanum+Pen+Script&family=Playfair+Display:wght@400..800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: a calm, senior case study on the portfolio's paper; review notes kept separate in indigo.
+IDEA: a drawing-led study: plans, elevations and selection boards laid on the paper room by room.
+PICTURE: the design vision collage as hero, then each room as plan, boards and elevations at equal height.
+COLOUR and TYPE: off-white paper, ink, indigo accents; Playfair titles, Geist reading text, Manrope labels, felt-pen notes.
+LAYOUT: hero, facts, brief, context, plans carousel, room studies, sliders, selections, FF&E, gallery, outcome.
+*/
+:root{color-scheme:light;--paper:#fbfaf6;--ink:#232220;--mute:#5f5b55;--hair:#e4e0d6;--indigo:#3b4a8c;--ease:cubic-bezier(.22,.8,.16,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 17px/1.6 Geist,system-ui,sans-serif}
+img{display:block;width:100%;height:auto}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+.review{background:#eef0f8;border-bottom:1px solid #d9ddee;color:#2c3566;font-size:15.5px}
+.review .wrap{padding-top:20px;padding-bottom:20px}
+.review b{font-weight:600}
+.review ul{margin:.5em 0 0;padding-left:1.2em}
+.review li{margin:.3em 0;max-width:92ch}
+h1{font:800 clamp(48px,7vw,88px)/1 'Playfair Display',Georgia,serif;letter-spacing:-.045em;margin:56px 0 .2em}
+h2{font:700 clamp(28px,3vw,38px)/1.1 'Playfair Display',Georgia,serif;letter-spacing:-.03em;margin:0 0 .45em}
+h3{font:700 22px/1.2 'Playfair Display',Georgia,serif;letter-spacing:-.02em;margin:0 0 .4em}
+.lede{font-size:21px;color:var(--mute);max-width:52ch;margin:0 0 28px}
+.hero{margin:0 calc(-1 * max(5vw,18px))}
+.tag{display:block;margin:10px 0 0;font:600 12.5px/1.3 Manrope,system-ui,sans-serif;color:var(--mute)}
+.facts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:34px 0 72px;border-top:1px solid var(--ink)}
+.facts div{padding:14px 18px 0 0}
+.facts dt{font:600 12.5px/1.3 Manrope,system-ui,sans-serif;color:var(--mute);margin-bottom:4px}
+.facts dd{margin:0;font-size:16px;line-height:1.45}
+section{margin:0 0 88px}
+.two{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:48px;align-items:start}
+p{max-width:62ch;margin:0 0 1em}
+.role{font-size:19px;color:var(--ink);border-left:2px solid var(--indigo);padding-left:16px}
+/* drawings sit straight on the paper: white turns into the page colour */
+.ink{mix-blend-mode:multiply}
+.cap{font-size:14.5px;color:var(--mute);margin:10px 0 0}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.trio{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:center}
+.vision{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.study{padding-top:40px;border-top:1px solid var(--hair);margin-top:40px}
+.study:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.kicker{font:400 26px/1 'Nanum Pen Script',cursive;color:var(--indigo);margin:0 0 6px}
+/* floor plan carousel */
+.plans{position:relative}
+.tabs{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 18px}
+.tabs button{font:400 24px/1 'Nanum Pen Script',cursive;color:var(--mute);background:none;border:0;padding:4px 2px;border-bottom:1.5px solid transparent;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--indigo);border-bottom-color:currentColor}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:0}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;margin:0;display:grid;place-items:center;padding:8px 0}
+.slide img{max-height:min(62vh,560px);width:auto;max-width:100%;object-fit:contain}
+.ctrl{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.ctrl button{font:inherit;font-size:15px;color:var(--ink);background:none;border:1px solid var(--hair);border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer}
+.ctrl button:hover{border-color:var(--ink)}
+.count{font:600 13px Manrope,system-ui,sans-serif;color:var(--mute)}
+/* drawing to rendering slider */
+.cmp{position:relative;overflow:hidden;border-radius:4px;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:var(--paper)}
+.cmp .layer{position:absolute;inset:0}
+.cmp .layer img{width:100%;height:100%;object-fit:contain}
+.cmp .a{isolation:isolate;background:var(--paper);clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.cmp .a.photo img,.cmp .b img{object-fit:cover}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--x);width:0;border-left:1.5px solid #fff;box-shadow:0 0 0 .5px rgba(0,0,0,.25);pointer-events:none}
+.cmp .knob{position:absolute;top:50%;left:clamp(23px,var(--x),calc(100% - 23px));width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(40,30,20,.3);display:grid;place-items:center;pointer-events:none;color:var(--ink);font-size:15px;letter-spacing:4px;padding-left:4px}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp input:focus-visible~.knob{outline:2px solid var(--indigo);outline-offset:3px}
+.cmp .lbl{position:absolute;top:14px;font:600 12.5px/1 Manrope,system-ui,sans-serif;color:var(--ink);background:rgba(251,250,246,.9);padding:6px 10px;border-radius:999px;pointer-events:none;transition:opacity .3s}
+.cmp .la{left:14px}.cmp .lb{right:14px}
+.cmps{display:flex;flex-wrap:wrap;gap:40px 28px}
+.cmps>figure{flex-basis:0;min-width:0}
+.cmps .full{flex:1 1 100%}
+.hint{font:400 22px/1 'Nanum Pen Script',cursive;color:var(--indigo);margin:0 0 18px}
+/* tables and gallery */
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{font:600 12.5px/1.3 Manrope,system-ui,sans-serif;color:var(--mute);text-align:left;padding:10px 12px;border-bottom:1px solid var(--ink)}
+td{padding:9px 12px;border-bottom:1px solid var(--hair);vertical-align:top}
+td.n{text-align:right;white-space:nowrap}td.d{white-space:nowrap}
+.scroll{overflow-x:auto}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.gal figure{margin:0}.gal .wide{grid-column:span 2}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.cta{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;padding:28px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--hair)}
+.cta a{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:500}
+.cta span{color:var(--mute);font-size:15px}
+footer{padding:28px 0 60px;color:var(--mute);font-size:14px}
+@media (max-width:820px){.facts{grid-template-columns:1fr 1fr}.two,.duo,.trio,.vision,.cmps{grid-template-columns:1fr}.cmps .full{grid-column:auto}.gal{grid-template-columns:1fr}.gal .wide{grid-column:auto}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* architecture: big image, text set low beside it */
+.arch{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:44px;align-items:end;margin-bottom:56px}
+.arch figure{margin:0}
+.archtext .big{font-size:21px;line-height:1.5;color:var(--ink)}
+.archtext{padding-bottom:34px}
+/* equal-height rows: each item grows by its aspect ratio */
+.eq{display:flex;gap:24px;align-items:stretch}
+.eq>figure,.eq>.stackcol{flex-basis:0;min-width:0;margin:0;display:flex;flex-direction:column}
+.stackcol{gap:18px}
+.stackcol figure{margin:0}
+.eq img.fill{flex:1;width:100%;height:100%;object-fit:cover;min-height:0}
+.eq>figure>img{width:100%}
+/* palette composition after the reference: overlapping swatches with leader lines */
+.palhead{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:48px;margin:72px 0 10px;align-items:baseline}
+.pal{position:relative;aspect-ratio:1000/620;container-type:inline-size}
+.pal .sw{position:absolute;background-size:cover;background-position:center;box-shadow:0 1px 2px rgba(60,45,30,.18),0 14px 26px -12px rgba(60,45,30,.35)}
+.pal .sw.disc{border-radius:50%}
+.pal svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+.pal .pl{position:absolute;z-index:41;font:400 max(10px,1.25cqw)/1 Geist,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#3d3a35;white-space:nowrap;transform:translateY(-50%)}
+.pal .pl.l{right:calc(100% - 25.6%);text-align:right}
+.pal .pl.r{left:74.6%}
+.pallist{display:none;list-style:none;padding:0;margin:16px 0 0;columns:2;font-size:15px;color:var(--mute)}
+@media (max-width:820px){.arch,.palhead{grid-template-columns:1fr}.archtext{padding-bottom:0}.eq{flex-direction:column}.eq img.fill{height:auto}.pal svg,.pal .pl{display:none}.pallist{display:block}}
+.todo{color:var(--indigo);font-weight:500}
+
+.wide-fig{margin:0 calc(-1 * max(5vw,18px)) 0}
+.under{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:start;margin:22px 0 64px}
+.under .big,.mainplan .big{font-size:21px;line-height:1.5;color:var(--ink);margin:0 0 1em}
+.mainplan{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:56px;align-items:center}
+.rooms{list-style:none;counter-reset:r;padding:0;margin:24px 0 0;border-top:1px solid var(--hair)}
+.rooms li{padding:14px 0;border-bottom:1px solid var(--hair);display:grid;gap:2px}
+.rooms b{font:700 19px 'Playfair Display',Georgia,serif;letter-spacing:-.02em}
+.rooms span{color:var(--mute);font-size:15px}
+@media (max-width:820px){.under,.mainplan{grid-template-columns:1fr;gap:20px}}
+.top{position:sticky;top:0;z-index:20;background:linear-gradient(var(--paper) 70%,rgba(251,250,246,0))}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;min-height:68px}
+.top a{color:var(--mute);text-decoration:none;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.top a:hover{color:var(--ink)}
+.top a.back{color:var(--indigo);font:400 26px 'Nanum Pen Script',cursive;text-decoration:underline;text-underline-offset:.12em;text-decoration-thickness:1px}.top a.back:hover{opacity:.7}
+.top .mark{font:600 20px Geist,system-ui,sans-serif;letter-spacing:-.02em;color:var(--ink)}
+.endnav{padding:40px 0 0}.endnav a{color:var(--indigo);font:400 26px 'Nanum Pen Script',cursive}
+.endnav{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.endnav .next{text-align:right;text-decoration:none;display:block;margin-left:auto}
+.endnav{padding-bottom:28px}
+.endnav .next small{display:block;font:400 22px 'Nanum Pen Script',cursive;color:var(--indigo)}
+.endnav .next b{display:block;font:700 30px/1.1 'Playfair Display',Georgia,serif;letter-spacing:-.02em;color:var(--ink)}
+.endnav .next span{display:block;font:300 15px Geist,system-ui,sans-serif;color:var(--mute);margin-top:4px}
+.endnav .next:hover b{color:var(--indigo)}
+:focus-visible{outline:2px solid var(--indigo);outline-offset:4px;border-radius:4px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="mark" href="../../index.html">aneri shroff.</a><a class="back" href="../../index.html#interiors">back to all interiors</a></div></header>
+<main class="wrap">
+  <h1 style="margin-top:28px">Vidar Residence</h1>
+  <p class="lede">The second floor of a lakeside barn in Vermont, turned into a place to gather: a pool room and lounge, a dining room under a soaring ceiling, and two private offices.</p>
+  <div class="hero"><img src="img/pool-render.jpg" alt="Rendering of the pool room lounge: mahogany paneling, a cognac sectional facing a dark coffee table, a billiards table and a pleated pendant beyond."></div>
+  <span class="tag">Rendering, pool room and lounge</span>
+
+  <dl class="facts">
+    <div><dt>Role</dt><dd>Lead Interior Designer, team of 3</dd></div>
+    <div><dt>Firm</dt><dd>RH Bespoke Interior Design, New York</dd></div>
+    <div><dt>Location</dt><dd>Shelburne, Vermont</dd></div>
+    <div><dt>Scope</dt><dd>Barn second floor: pool room, dining room, two offices</dd></div>
+    <div><dt>Phase</dt><dd>Completed and installed</dd></div>
+  </dl>
+
+  <section class="two">
+    <h2>The brief</h2>
+    <div>
+      <p>Make the upper floor of a historic red barn feel like a private club for family and friends: rich, warm and relaxed, with room to play, eat together and work.</p>
+      <p>The design leans into what the barn already has, deep wood paneling and high timber ceilings, and layers in cognac leather, Emperador marble and soft textured rugs.</p>
+      <p class="role">I led the space planning, material and furniture selections for the floor, through to installation.</p>
+    </div>
+  </section>
+
+  <section>
+    <p class="kicker">context</p>
+    <h2>The barn and its mood</h2>
+    <figure class="wide-fig"><img src="img/architecture.jpg" alt="The existing barn: red board siding over a stone base, mahogany paneled interiors and a turned wood stair."></figure>
+    <div class="under"><p class="big">A red barn on a stone base, with mahogany paneling and a turned wood stair inside. The design keeps that warmth and makes it the backdrop for every room.</p><p class="cap" style="margin:0">The existing barn: board siding, stone foundation, paneled interiors and the original stair.</p></div>
+    <div class="duo">
+      <figure style="margin:0"><img src="img/inspiration.jpg" alt="Design inspiration: a dark paneled bar with a crystal chandelier and leather stools, plaster, a slipper chair and a cowhide."><figcaption>Design inspiration: a warm, low-lit club feel.</figcaption></figure>
+      <div><p>The inspiration set the tone: a dark, paneled bar lit low, leather and plaster, and soft cowhide underfoot. Moody but welcoming, the kind of room you stay in after dinner.</p></div>
+    </div>
+    <div class="palhead"><h3>Palette</h3><p>Mahogany and Emperador marble ground the rooms, cognac leather brings warmth, and travertine tones and oatmeal boucle soften them.</p></div>
+    <div class="pal" id="pal" role="img" aria-label="Material palette: mahogany paneling, Emperador marble, cognac leather, travertine-toned rug and oatmeal boucle."></div>
+    <ul class="pallist" id="pallist"></ul>
+  </section>
+
+  <section>
+    <p class="kicker">plan</p>
+    <h2>Second floor</h2>
+    <div class="mainplan">
+      <img class="ink" src="img/plan-second.jpg" alt="Barn second floor furniture plan: pool room, dining room, his office and her office around the stair.">
+      <div>
+        <p class="big">Four rooms on one floor, each with a different ceiling and a different job.</p>
+        <ol class="rooms"><li><b>Pool room</b><span>Billiards and a deep lounge, 9'-10" ceiling</span></li><li><b>Dining room</b><span>Round table for ten under a 13' to 18' vaulted ceiling</span></li><li><b>His office</b><span>Lounge and desk under an 18'-5" peak</span></li><li><b>Her office</b><span>Writing desk and reading corner</span></li></ol>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="kicker">details</p>
+    <h2>Room by room</h2>
+
+    <div class="study">
+      <h3>Pool room and lounge</h3>
+      <p>A billiards table at one end and a long cognac sectional at the other, tied together by a pleated pendant, mahogany paneling and a travertine-toned rug.</p>
+      <div class="eq">
+        <figure style="flex-grow:.862"><img class="ink" src="img/plan-pool.jpg" alt="Pool room plan with billiards table, sectional and lounge chairs." style="aspect-ratio:797/925"><figcaption>Plan</figcaption></figure>
+        <figure style="flex-grow:1.748"><img class="ink" src="img/pool-board-1.jpg" alt="Lounge selections: cognac sectional, black pillow, brass sconce, low coffee table, leather ottoman and lounge chair, rug." style="aspect-ratio:1594/912"><figcaption>Lounge selections</figcaption></figure>
+      </div>
+      <div class="eq" style="margin-top:28px">
+        <figure style="flex-grow:1.613"><img class="ink" src="img/pool-board-2.jpg" alt="Game area selections: marble pedestal table, leather chair, pleated pendant and counter stool, rug." style="aspect-ratio:1594/988"><figcaption>Game table, pendant and stools</figcaption></figure>
+        <figure style="flex-grow:1.576"><img src="img/pool-render.jpg" alt="Rendering of the pool room lounge." style="aspect-ratio:1600/1015"><figcaption>Rendering</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="study">
+      <h3>Dining room</h3>
+      <p>A round table for ten sized to the room, with a sculptural glass chandelier hung to bring the 18-foot vault down to the table.</p>
+      <div class="eq">
+        <figure style="flex-grow:1.144"><img class="ink" src="img/plan-dining.jpg" alt="Dining room plan with a round table for ten." style="aspect-ratio:685/599"><figcaption>Plan</figcaption></figure>
+        <figure style="flex-grow:1.564"><img class="ink" src="img/dining-board.jpg" alt="Dining selections: upholstered dining chairs, round stone table, amber glass chandelier and sconce, carved wood sideboard." style="aspect-ratio:1594/1019"><figcaption>Table, chairs, lighting and sideboard</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="study">
+      <h3>Her office</h3>
+      <p>A calm writing room with a reading corner: an oak desk, an upholstered desk chair and a sculptural bronze pendant over a soft patterned rug.</p>
+      <div class="eq">
+        <figure style="flex-grow:1.295"><img class="ink" src="img/plan-her.jpg" alt="Her office plan with desk, reading chairs and closet." style="aspect-ratio:659/509"><figcaption>Plan</figcaption></figure>
+        <figure style="flex-grow:1.655"><img class="ink" src="img/her-board.jpg" alt="Her office selections: oak writing desk, upholstered desk chair, bronze pendant and rug." style="aspect-ratio:1594/963"><figcaption>Desk, chair, pendant and rug</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="two">
+    <h2>Outcome</h2>
+    <div><p>The clients approved the design, and the floor is now fully installed: pool room and lounge, dining room and both offices.</p><p>Photos of the finished rooms will be added here.</p></div>
+  </section>
+
+  <div class="cta">
+    <a href="mailto:anerish1310@gmail.com?subject=Vidar%20Residence%20presentation">Request the full presentation</a>
+    <span>The complete presentation is available on request, or to walk through in an interview. anerish1310@gmail.com</span>
+  </div>
+<nav class="endnav"><a href="../../index.html#interiors">back to all interiors</a><a class="next" href="../sheridan-residence/index.html"><small>next project</small><b>Sheridan Residence</b><span></span></a></nav>
+</main>
+<footer class="wrap">Drawings, selections and rendering: RH Bespoke Interior Design, shared with RH’s approval. Inspiration imagery from the design presentation.</footer>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* palette: swatches placed on a 1000 x 620 board, labels on both sides with leader lines */
+const SW=[
+ ["mahogany","Mahogany paneling",285,40,140,470,"l",200,350],
+ ["emperador","Emperador marble",395,110,135,460,"l",470,455],
+ ["cognac","Cognac leather",495,30,130,440,"r",140,580],
+ ["travertine","Travertine-toned rug",595,120,125,420,"r",320,680],
+ ["boucle","Oatmeal boucle",480,430,150,170,"r",530,600]
+];
+const pal=document.getElementById("pal");
+pal.innerHTML=SW.map(([f,n,x,y,w,h,side,ly,px,disc])=>`<div class="sw${disc?" disc":""}" style="left:${x/10}%;top:${y/6.2}%;width:${w/10}%;height:${h/6.2}%;background-image:url(img/pal-${f}.jpg)"></div>`).join("")+
+ `<svg viewBox="0 0 1000 620" preserveAspectRatio="none" aria-hidden="true">${SW.map(([f,n,x,y,w,h,side,ly,px])=>`<line x1="${side==="l"?262:742}" y1="${ly}" x2="${px}" y2="${ly}" stroke="#3d3a35" stroke-width=".6" vector-effect="non-scaling-stroke"/><circle cx="${px}" cy="${ly}" r="1.6" fill="#3d3a35"/>`).join("")}</svg>`+
+ SW.map(([f,n,x,y,w,h,side,ly])=>`<span class="pl ${side}" style="top:${ly/6.2}%">${esc(n)}</span>`).join("");
+document.getElementById("pallist").innerHTML=SW.map(s=>`<li>${esc(s[1])}</li>`).join("");
+
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neo-built, Aneri Shroff</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233b4a8c'/%3E%3Ctext x='31' y='45' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='40' fill='%23fbfaf6'%3Ea.%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Manrope:wght@400..700&family=Nanum+Pen+Script&family=Playfair+Display:wght@400..800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: a calm, senior case study on the portfolio's paper; review notes kept separate in indigo.
+IDEA: a drawing-led study: plans, elevations and selection boards laid on the paper room by room.
+PICTURE: the design vision collage as hero, then each room as plan, boards and elevations at equal height.
+COLOUR and TYPE: off-white paper, ink, indigo accents; Playfair titles, Geist reading text, Manrope labels, felt-pen notes.
+LAYOUT: hero, facts, brief, context, plans carousel, room studies, sliders, selections, FF&E, gallery, outcome.
+*/
+:root{color-scheme:light;--paper:#fbfaf6;--ink:#232220;--mute:#5f5b55;--hair:#e4e0d6;--indigo:#3b4a8c;--ease:cubic-bezier(.22,.8,.16,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 17px/1.6 Geist,system-ui,sans-serif}
+img{display:block;width:100%;height:auto}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+.review{background:#eef0f8;border-bottom:1px solid #d9ddee;color:#2c3566;font-size:15.5px}
+.review .wrap{padding-top:20px;padding-bottom:20px}
+.review b{font-weight:600}
+.review ul{margin:.5em 0 0;padding-left:1.2em}
+.review li{margin:.3em 0;max-width:92ch}
+h1{font:800 clamp(48px,7vw,88px)/1 'Playfair Display',Georgia,serif;letter-spacing:-.045em;margin:56px 0 .2em}
+h2{font:700 clamp(28px,3vw,38px)/1.1 'Playfair Display',Georgia,serif;letter-spacing:-.03em;margin:0 0 .45em}
+h3{font:700 22px/1.2 'Playfair Display',Georgia,serif;letter-spacing:-.02em;margin:0 0 .4em}
+.lede{font-size:21px;color:var(--mute);max-width:52ch;margin:0 0 28px}
+.hero{margin:0 calc(-1 * max(5vw,18px))}
+.tag{display:block;margin:10px 0 0;font:600 12.5px/1.3 Manrope,system-ui,sans-serif;color:var(--mute)}
+.facts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:34px 0 72px;border-top:1px solid var(--ink)}
+.facts div{padding:14px 18px 0 0}
+.facts dt{font:600 12.5px/1.3 Manrope,system-ui,sans-serif;color:var(--mute);margin-bottom:4px}
+.facts dd{margin:0;font-size:16px;line-height:1.45}
+section{margin:0 0 88px}
+.two{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:48px;align-items:start}
+p{max-width:62ch;margin:0 0 1em}
+.role{font-size:19px;color:var(--ink);border-left:2px solid var(--indigo);padding-left:16px}
+/* drawings sit straight on the paper: white turns into the page colour */
+.ink{mix-blend-mode:multiply}
+.cap{font-size:14.5px;color:var(--mute);margin:10px 0 0}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.trio{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:center}
+.vision{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.study{padding-top:40px;border-top:1px solid var(--hair);margin-top:40px}
+.study:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.kicker{font:400 26px/1 'Nanum Pen Script',cursive;color:var(--indigo);margin:0 0 6px}
+/* floor plan carousel */
+.plans{position:relative}
+.tabs{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 18px}
+.tabs button{font:400 24px/1 'Nanum Pen Script',cursive;color:var(--mute);background:none;border:0;padding:4px 2px;border-bottom:1.5px solid transparent;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--indigo);border-bottom-color:currentColor}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:0}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;margin:0;display:grid;place-items:center;padding:8px 0}
+.slide img{max-height:min(62vh,560px);width:auto;max-width:100%;object-fit:contain}
+.ctrl{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.ctrl button{font:inherit;font-size:15px;color:var(--ink);background:none;border:1px solid var(--hair);border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer}
+.ctrl button:hover{border-color:var(--ink)}
+.count{font:600 13px Manrope,system-ui,sans-serif;color:var(--mute)}
+/* drawing to rendering slider */
+.cmp{position:relative;overflow:hidden;border-radius:4px;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:var(--paper)}
+.cmp .layer{position:absolute;inset:0}
+.cmp .layer img{width:100%;height:100%;object-fit:contain}
+.cmp .a{isolation:isolate;background:var(--paper);clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.cmp .a.photo img,.cmp .b img{object-fit:cover}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--x);width:0;border-left:1.5px solid #fff;box-shadow:0 0 0 .5px rgba(0,0,0,.25);pointer-events:none}
+.cmp .knob{position:absolute;top:50%;left:clamp(23px,var(--x),calc(100% - 23px));width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(40,30,20,.3);display:grid;place-items:center;pointer-events:none;color:var(--ink);font-size:15px;letter-spacing:4px;padding-left:4px}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp input:focus-visible~.knob{outline:2px solid var(--indigo);outline-offset:3px}
+.cmp .lbl{position:absolute;top:14px;font:600 12.5px/1 Manrope,system-ui,sans-serif;color:var(--ink);background:rgba(251,250,246,.9);padding:6px 10px;border-radius:999px;pointer-events:none;transition:opacity .3s}
+.cmp .la{left:14px}.cmp .lb{right:14px}
+.cmps{display:flex;flex-wrap:wrap;gap:40px 28px}
+.cmps>figure{flex-basis:0;min-width:0}
+.cmps .full{flex:1 1 100%}
+.hint{font:400 22px/1 'Nanum Pen Script',cursive;color:var(--indigo);margin:0 0 18px}
+/* tables and gallery */
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{font:600 12.5px/1.3 Manrope,system-ui,sans-serif;color:var(--mute);text-align:left;padding:10px 12px;border-bottom:1px solid var(--ink)}
+td{padding:9px 12px;border-bottom:1px solid var(--hair);vertical-align:top}
+td.n{text-align:right;white-space:nowrap}td.d{white-space:nowrap}
+.scroll{overflow-x:auto}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.gal figure{margin:0}.gal .wide{grid-column:span 2}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.cta{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;padding:28px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--hair)}
+.cta a{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:500}
+.cta span{color:var(--mute);font-size:15px}
+footer{padding:28px 0 60px;color:var(--mute);font-size:14px}
+@media (max-width:820px){.facts{grid-template-columns:1fr 1fr}.two,.duo,.trio,.vision,.cmps{grid-template-columns:1fr}.cmps .full{grid-column:auto}.gal{grid-template-columns:1fr}.gal .wide{grid-column:auto}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* architecture: big image, text set low beside it */
+.arch{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:44px;align-items:end;margin-bottom:56px}
+.arch figure{margin:0}
+.archtext .big{font-size:21px;line-height:1.5;color:var(--ink)}
+.archtext{padding-bottom:34px}
+/* equal-height rows: each item grows by its aspect ratio */
+.eq{display:flex;gap:24px;align-items:stretch}
+.eq>figure,.eq>.stackcol{flex-basis:0;min-width:0;margin:0;display:flex;flex-direction:column}
+.stackcol{gap:18px}
+.stackcol figure{margin:0}
+.eq img.fill{flex:1;width:100%;height:100%;object-fit:cover;min-height:0}
+.eq>figure>img{width:100%}
+/* palette composition after the reference: overlapping swatches with leader lines */
+.palhead{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:48px;margin:72px 0 10px;align-items:baseline}
+.pal{position:relative;aspect-ratio:1000/620;container-type:inline-size}
+.pal .sw{position:absolute;background-size:cover;background-position:center;box-shadow:0 1px 2px rgba(60,45,30,.18),0 14px 26px -12px rgba(60,45,30,.35)}
+.pal .sw.disc{border-radius:50%}
+.pal svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+.pal .pl{position:absolute;z-index:41;font:400 max(10px,1.25cqw)/1 Geist,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#3d3a35;white-space:nowrap;transform:translateY(-50%)}
+.pal .pl.l{right:calc(100% - 25.6%);text-align:right}
+.pal .pl.r{left:74.6%}
+.pallist{display:none;list-style:none;padding:0;margin:16px 0 0;columns:2;font-size:15px;color:var(--mute)}
+@media (max-width:820px){.arch,.palhead{grid-template-columns:1fr}.archtext{padding-bottom:0}.eq{flex-direction:column}.eq img.fill{height:auto}.pal svg,.pal .pl{display:none}.pallist{display:block}}
+.todo{color:var(--indigo);font-weight:500}
+
+.wide-fig{margin:0 calc(-1 * max(5vw,18px)) 0}
+.under{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:start;margin:22px 0 64px}
+.under .big,.mainplan .big{font-size:21px;line-height:1.5;color:var(--ink);margin:0 0 1em}
+.mainplan{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:56px;align-items:center}
+.rooms{list-style:none;counter-reset:r;padding:0;margin:24px 0 0;border-top:1px solid var(--hair)}
+.rooms li{padding:14px 0;border-bottom:1px solid var(--hair);display:grid;gap:2px}
+.rooms b{font:700 19px 'Playfair Display',Georgia,serif;letter-spacing:-.02em}
+.rooms span{color:var(--mute);font-size:15px}
+@media (max-width:820px){.under,.mainplan{grid-template-columns:1fr;gap:20px}}
+.top{position:sticky;top:0;z-index:20;background:linear-gradient(var(--paper) 70%,rgba(251,250,246,0))}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;min-height:68px}
+.top a{color:var(--mute);text-decoration:none;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.top a:hover{color:var(--ink)}
+.top a.back{color:var(--indigo);font:400 26px 'Nanum Pen Script',cursive;text-decoration:underline;text-underline-offset:.12em;text-decoration-thickness:1px}.top a.back:hover{opacity:.7}
+.top .mark{font:600 20px Geist,system-ui,sans-serif;letter-spacing:-.02em;color:var(--ink)}
+.endnav{padding:40px 0 0}.endnav a{color:var(--indigo);font:400 26px 'Nanum Pen Script',cursive}
+.eq>figure:only-child{flex:0 1 820px!important;margin:0 auto}
+.mainplan{grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);gap:40px;margin-left:calc(-1 * max(5vw,18px) + 8px)}
+.slidefig .cmp{border-radius:4px}
+@media (max-width:820px){.mainplan{margin-left:0}}
+section>.big{font-size:21px;line-height:1.5;color:var(--ink);margin:0 0 8px}
+.under figure img{width:100%}
+.facts{grid-template-columns:repeat(6,minmax(0,1fr))}
+.beadfig{margin:36px 0 0}.beadfig svg{width:100%;height:auto;display:block}
+.codeh{font:600 24px/1.2 'Playfair Display',Georgia,serif;margin:48px 0 16px}
+.codes{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 40px;border-top:1px solid var(--ink)}
+.codes li{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--hair)}
+.codes .t{flex:none;width:30px;height:30px;border-radius:50%;background:var(--indigo);color:var(--paper);font:700 11px/30px Manrope,system-ui,sans-serif;text-align:center}
+.codes b{font-weight:600;font-size:16px;color:var(--ink)}.codes p{margin:4px 0 6px;line-height:1.55;font-size:15px}.codes small{display:block;line-height:1.45;color:var(--indigo);font-weight:600;font-size:12.5px}
+.fine{margin-top:20px;font-size:13.5px;color:var(--mute);max-width:80ch;line-height:1.55}
+.endnav{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.endnav .next{text-align:right;text-decoration:none;display:block;margin-left:auto}
+.endnav{padding-bottom:28px}
+.endnav .next small{display:block;font:400 22px 'Nanum Pen Script',cursive;color:var(--indigo)}
+.endnav .next b{display:block;font:700 30px/1.1 'Playfair Display',Georgia,serif;letter-spacing:-.02em;color:var(--ink)}
+.endnav .next span{display:block;font:300 15px Geist,system-ui,sans-serif;color:var(--mute);margin-top:4px}
+.endnav .next:hover b{color:var(--indigo)}
+:focus-visible{outline:2px solid var(--indigo);outline-offset:4px;border-radius:4px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="mark" href="../../index.html">aneri shroff.</a><a class="back" href="../../index.html#interiors">back to all interiors</a></div></header>
+<main class="wrap">
+  <h1 style="margin-top:28px">Neo-built</h1>
+  <p class="lede">A children’s clinic designed to feel less like a clinic: pastel rooms, a play house in the waiting area, soft rounded forms and a ceiling of stars.</p>
+  <div class="hero"><img src="img/n01.jpg" alt="Waiting area with a sculpted tree, mint canopy discs, a timber play house and a soft curved reception desk."></div>
+  <span class="tag">Waiting and play area</span>
+  <dl class="facts"><div><dt>Role</dt><dd>Design Leader, TV Design Studios</dd></div><div><dt>Type</dt><dd>Pediatric healthcare</dd></div><div><dt>Scope</dt><dd>Design through code documentation and installation</dd></div><div><dt>Completed</dt><dd>2018</dd></div></dl>
+  <section class="two">
+    <h2>The brief</h2>
+    <div><p>Make a healthcare space that children are not afraid to walk into. Pastel colour, a play area at the heart of the waiting zone, and rounded, softened forms that are as much about safety as comfort.</p><p>Corners of the clinic borrow wildlife from the Masai Mara, and ceiling lights are set out as a night-sky constellation.</p><p class="role">As Design Leader, I led the clinic through code-compliant construction documentation to installation, guiding the team as we developed the drawings and assembled the full drawing set.</p></div>
+  </section>
+  <section>
+    <p class="kicker">waiting</p>
+    <h2>A play house in the waiting room</h2>
+    <p class="big" style="max-width:62ch">The waiting area is built around a tree and a two-storey play house, with abacus bead screens, mushroom stools and a stair cut with safari animals.</p>
+    <div class="eq" style="margin-top:32px"><figure style="flex-grow:0.662"><img src="img/n02.jpg" alt="Play house with round window beside a sculpted tree and mint table." loading="lazy"></figure><figure style="flex-grow:1.493"><img src="img/n06.jpg" alt="Children climbing the animal-carved stair to the play house." loading="lazy"></figure><figure style="flex-grow:0.650"><img src="img/n10.jpg" alt="Waiting area with green sofa, bead screen and play house." loading="lazy"></figure></div>
+
+    <div class="eq" style="margin-top:24px"><figure style="flex-grow:1.493"><img src="img/n05.jpg" alt="Abacus bead screen in front of the waiting lounge at dusk." loading="lazy"></figure><figure style="flex-grow:1.493"><img src="img/n04.jpg" alt="Close-up of timber abacus beads on vertical cables." loading="lazy"></figure></div>
+
+  </section>
+  <section>
+    <p class="kicker">corridors</p>
+    <h2>Soft edges all the way through</h2>
+    <div class="eq" style="margin-top:32px"><figure style="flex-grow:1.360"><img src="img/n03.jpg" alt="Corridor with a pebble-shaped glazed opening and a wave-edged window sill." loading="lazy"></figure><figure style="flex-grow:1.487"><img src="img/n11.jpg" alt="Corridor with wildlife silhouettes cut into timber wall panels." loading="lazy"></figure><figure style="flex-grow:0.648"><img src="img/n12.jpg" alt="Corridor with round ceiling discs and a curved glass consult room front." loading="lazy"></figure></div>
+
+  </section>
+  <section>
+    <p class="kicker">rooms</p>
+    <h2>Consult and treatment rooms</h2>
+    <div class="eq" style="margin-top:32px"><figure style="flex-grow:1.491"><img src="img/n07.jpg" alt="Room with a timber loft bed above a yellow study desk." loading="lazy"></figure><figure style="flex-grow:1.491"><img src="img/n08.jpg" alt="Pink room with geometric wall shapes, a slide and a mint sofa." loading="lazy"></figure><figure style="flex-grow:0.650"><img src="img/n09.jpg" alt="Examination bed with a rhino headboard and stacked bead legs." loading="lazy"></figure></div>
+
+  </section>
+  <section>
+    <p class="kicker">documentation</p>
+    <h2>Detailing for children</h2>
+    <p class="big" style="max-width:62ch">In a children’s clinic every playful element is also a safety detail. The bead screen between the lounge and the play zone is a good example: each decision about spacing, fixing and finish answers to a code or safety standard.</p>
+    <figure class="beadfig"><svg viewBox="0 0 1200 920" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bead screen elevation, bead and cable detail and fixing detail"><defs>
+<radialGradient id="wa" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e9cfa8"/><stop offset=".6" stop-color="#c99a66"/><stop offset="1" stop-color="#9c6d42"/></radialGradient>
+<radialGradient id="wb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#f1dcbc"/><stop offset=".6" stop-color="#d7b184"/><stop offset="1" stop-color="#ad8150"/></radialGradient>
+<radialGradient id="wc" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#dcb88a"/><stop offset=".6" stop-color="#b3824f"/><stop offset="1" stop-color="#83582f"/></radialGradient>
+<pattern id="hat" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#b9b2a5" stroke-width=".7"/></pattern>
+<pattern id="conc" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r=".9" fill="#a39b8d"/><circle cx="10" cy="9" r=".7" fill="#a39b8d"/><circle cx="6" cy="12" r=".5" fill="#a39b8d"/></pattern>
+</defs><text x="70.0" y="62.0" font-family="Playfair Display,Georgia,serif" font-size="20" font-weight="600" fill="#2a2825" text-anchor="start">Bead screen, elevation</text><text x="70.0" y="82.0" font-family="Manrope,Arial,sans-serif" font-size="11.5" font-weight="500" fill="#8f897f" text-anchor="start">Waiting area, between lounge and play zone</text><rect x="90" y="122.0" width="535.0" height="14" fill="url(#hat)" stroke="#2a2825" stroke-width=".8"/><rect x="90" y="820" width="535.0" height="16" fill="url(#conc)" stroke="#2a2825" stroke-width=".8"/><text x="84.0" y="134.0" font-family="Manrope,Arial,sans-serif" font-size="10.5" font-weight="600" fill="#8f897f" text-anchor="end">FCL +3600</text><text x="84.0" y="832.0" font-family="Manrope,Arial,sans-serif" font-size="10.5" font-weight="600" fill="#8f897f" text-anchor="end">FFL ±0</text><line x1="167.5" y1="136.0" x2="167.5" y2="820.0" stroke="#5d5850" stroke-width="0.9"/><rect x="164.5" y="136.0" width="6" height="5" fill="#2a2825"/><rect x="164.5" y="815.0" width="6" height="5" fill="#2a2825"/><circle cx="167.5" cy="649.0" r="6.6" fill="url(#wa)" stroke="#6b4f33" stroke-width=".6"/><path d="M161.5,649.0 Q167.5,651.3 173.5,649.0" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><circle cx="167.5" cy="631.9" r="6.6" fill="url(#wb)" stroke="#6b4f33" stroke-width=".6"/><path d="M161.5,631.9 Q167.5,634.2 173.5,631.9" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><circle cx="167.5" cy="495.1" r="6.6" fill="url(#wc)" stroke="#6b4f33" stroke-width=".6"/><path d="M161.5,495.1 Q167.5,497.4 173.5,495.1" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><circle cx="167.5" cy="460.9" r="6.6" fill="url(#wa)" stroke="#6b4f33" stroke-width=".6"/><path d="M161.5,460.9 Q167.5,463.2 173.5,460.9" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><circle cx="167.5" cy="426.7" r="6.6" fill="url(#wb)" stroke="#6b4f33" stroke-width=".6"/><path d="M161.5,426.7 Q167.5,429.0 173.5,426.7" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><circle cx="167.5" cy="272.8" r="6.6" fill="url(#wc)" stroke="#6b4f33" stroke-width=".6"/><path d="M161.5,272.8 Q167.5,275.1 173.5,272.8" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><circle cx="167.5" cy="238.6" r="6.6" fill="url(#wa)" stroke="#6b4f33" stroke-width=".6"/><path d="M161.5,238.6 Q167.5,240.9 173.5,238.6" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><line x1="215.0" y1="136.0" x2="215.0" y2="820.0" stroke="#5d5850" stroke-width="0.9"/><rect x="212.0" y="136.0" width="6" height="5" fill="#2a2825"/><rect x="212.0" y="815.0" width="6" height="5" fill="#2a2825"/><circle cx="215.0" cy="683.2" r="6.6" fill="url(#wb)" stroke="#6b4f33" stroke-width=".6"/><path d="M209.0,683.2 Q215.0,685.5 221.0,683.2" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><circle cx="215.0" cy="649.0" r="6.6" fill="url(#wc)" stroke="#6b4f33" stroke-width=".6"/><path d="M209.0,649.0 Q215.0,651.3 221.0,649.0" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><circle cx="215.0" cy="580.6" r="6.6" fill="url(#wa)" stroke="#6b4f33" stroke-width=".6"/><path d="M209.0,580.6 Q215.0,582.9 221.0,580.6" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><circle cx="215.0" cy="495.1" r="6.6" fill="url(#wb)" stroke="#6b4f33" stroke-width=".6"/><path d="M209.0,495.1 Q215.0,497.4 221.0,495.1" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><circle cx="215.0" cy="409.6" r="6.6" fill="url(#wc)" stroke="#6b4f33" stroke-width=".6"/><path d="M209.0,409.6 Q215.0,411.9 221.0,409.6" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><circle cx="215.0" cy="392.5" r="6.6" fill="url(#wa)" stroke="#6b4f33" stroke-width=".6"/><path d="M209.0,392.5 Q215.0,394.8 221.0,392.5" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><circle cx="215.0" cy="307.0" r="6.6" fill="url(#wb)" stroke="#6b4f33" stroke-width=".6"/><path d="M209.0,307.0 Q215.0,309.3 221.0,307.0" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><circle cx="215.0" cy="221.5" r="6.6" fill="url(#wc)" stroke="#6b4f33" stroke-width=".6"/><path d="M209.0,221.5 Q215.0,223.8 221.0,221.5" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><line x1="262.5" y1="136.0" x2="262.5" y2="820.0" stroke="#5d5850" stroke-width="0.9"/><rect x="259.5" y="136.0" width="6" height="5" fill="#2a2825"/><rect x="259.5" y="815.0" width="6" height="5" fill="#2a2825"/><circle cx="262.5" cy="700.3" r="6.6" fill="url(#wc)" stroke="#6b4f33" stroke-width=".6"/><path d="M256.5,700.3 Q262.5,702.6 268.5,700.3" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><circle cx="262.5" cy="649.0" r="6.6" fill="url(#wa)" stroke="#6b4f33" stroke-width=".6"/><path d="M256.5,649.0 Q262.5,651.3 268.5,649.0" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><circle cx="262.5" cy="563.5" r="6.6" fill="url(#wb)" stroke="#6b4f33" stroke-width=".6"/><path d="M256.5,563.5 Q262.5,565.8 268.5,563.5" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><circle cx="262.5" cy="307.0" r="6.6" fill="url(#wc)" stroke="#6b4f33" stroke-width=".6"/><path d="M256.5,307.0 Q262.5,309.3 268.5,307.0" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><circle cx="262.5" cy="255.7" r="6.6" fill="url(#wa)" stroke="#6b4f33" stroke-width=".6"/><path d="M256.5,255.7 Q262.5,258.0 268.5,255.7" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><line x1="310.0" y1="136.0" x2="310.0" y2="820.0" stroke="#5d5850" stroke-width="0.9"/><rect x="307.0" y="136.0" width="6" height="5" fill="#2a2825"/><rect x="307.0" y="815.0" width="6" height="5" fill="#2a2825"/><circle cx="310.0" cy="734.5" r="6.6" fill="url(#wa)" stroke="#6b4f33" stroke-width=".6"/><path d="M304.0,734.5 Q310.0,736.8 316.0,734.5" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><circle cx="310.0" cy="717.4" r="6.6" fill="url(#wb)" stroke="#6b4f33" stroke-width=".6"/><path d="M304.0,717.4 Q310.0,719.7 316.0,717.4" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><circle cx="310.0" cy="700.3" r="6.6" fill="url(#wc)" stroke="#6b4f33" stroke-width=".6"/><path d="M304.0,700.3 Q310.0,702.6 316.0,700.3" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><circle cx="310.0" cy="631.9" r="6.6" fill="url(#wa)" stroke="#6b4f33" stroke-width=".6"/><path d="M304.0,631.9 Q310.0,634.2 316.0,631.9" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><circle cx="310.0" cy="614.8" r="6.6" fill="url(#wb)" stroke="#6b4f33" stroke-width=".6"/><path d="M304.0,614.8 Q310.0,617.1 316.0,614.8" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><circle cx="310.0" cy="460.9" r="6.6" fill="url(#wc)" stroke="#6b4f33" stroke-width=".6"/><path d="M304.0,460.9 Q310.0,463.2 316.0,460.9" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><circle cx="310.0" cy="289.9" r="6.6" fill="url(#wa)" stroke="#6b4f33" stroke-width=".6"/><path d="M304.0,289.9 Q310.0,292.2 316.0,289.9" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><circle cx="310.0" cy="272.8" r="6.6" fill="url(#wb)" stroke="#6b4f33" stroke-width=".6"/><path d="M304.0,272.8 Q310.0,275.1 316.0,272.8" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><line x1="357.5" y1="136.0" x2="357.5" y2="820.0" stroke="#5d5850" stroke-width="0.9"/><rect x="354.5" y="136.0" width="6" height="5" fill="#2a2825"/><rect x="354.5" y="815.0" width="6" height="5" fill="#2a2825"/><circle cx="357.5" cy="717.4" r="6.6" fill="url(#wb)" stroke="#6b4f33" stroke-width=".6"/><path d="M351.5,717.4 Q357.5,719.7 363.5,717.4" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><circle cx="357.5" cy="631.9" r="6.6" fill="url(#wc)" stroke="#6b4f33" stroke-width=".6"/><path d="M351.5,631.9 Q357.5,634.2 363.5,631.9" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><circle cx="357.5" cy="563.5" r="6.6" fill="url(#wa)" stroke="#6b4f33" stroke-width=".6"/><path d="M351.5,563.5 Q357.5,565.8 363.5,563.5" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><circle cx="357.5" cy="495.1" r="6.6" fill="url(#wb)" stroke="#6b4f33" stroke-width=".6"/><path d="M351.5,495.1 Q357.5,497.4 363.5,495.1" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><circle cx="357.5" cy="460.9" r="6.6" fill="url(#wc)" stroke="#6b4f33" stroke-width=".6"/><path d="M351.5,460.9 Q357.5,463.2 363.5,460.9" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><circle cx="357.5" cy="426.7" r="6.6" fill="url(#wa)" stroke="#6b4f33" stroke-width=".6"/><path d="M351.5,426.7 Q357.5,429.0 363.5,426.7" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><circle cx="357.5" cy="324.1" r="6.6" fill="url(#wb)" stroke="#6b4f33" stroke-width=".6"/><path d="M351.5,324.1 Q357.5,326.4 363.5,324.1" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><circle cx="357.5" cy="238.6" r="6.6" fill="url(#wc)" stroke="#6b4f33" stroke-width=".6"/><path d="M351.5,238.6 Q357.5,240.9 363.5,238.6" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><line x1="405.0" y1="136.0" x2="405.0" y2="820.0" stroke="#5d5850" stroke-width="0.9"/><rect x="402.0" y="136.0" width="6" height="5" fill="#2a2825"/><rect x="402.0" y="815.0" width="6" height="5" fill="#2a2825"/><circle cx="405.0" cy="734.5" r="6.6" fill="url(#wc)" stroke="#6b4f33" stroke-width=".6"/><path d="M399.0,734.5 Q405.0,736.8 411.0,734.5" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><circle cx="405.0" cy="649.0" r="6.6" fill="url(#wa)" stroke="#6b4f33" stroke-width=".6"/><path d="M399.0,649.0 Q405.0,651.3 411.0,649.0" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><circle cx="405.0" cy="426.7" r="6.6" fill="url(#wb)" stroke="#6b4f33" stroke-width=".6"/><path d="M399.0,426.7 Q405.0,429.0 411.0,426.7" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><circle cx="405.0" cy="238.6" r="6.6" fill="url(#wc)" stroke="#6b4f33" stroke-width=".6"/><path d="M399.0,238.6 Q405.0,240.9 411.0,238.6" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><circle cx="405.0" cy="204.4" r="6.6" fill="url(#wa)" stroke="#6b4f33" stroke-width=".6"/><path d="M399.0,204.4 Q405.0,206.7 411.0,204.4" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><line x1="452.5" y1="136.0" x2="452.5" y2="820.0" stroke="#5d5850" stroke-width="0.9"/><rect x="449.5" y="136.0" width="6" height="5" fill="#2a2825"/><rect x="449.5" y="815.0" width="6" height="5" fill="#2a2825"/><circle cx="452.5" cy="700.3" r="6.6" fill="url(#wa)" stroke="#6b4f33" stroke-width=".6"/><path d="M446.5,700.3 Q452.5,702.6 458.5,700.3" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><circle cx="452.5" cy="443.8" r="6.6" fill="url(#wb)" stroke="#6b4f33" stroke-width=".6"/><path d="M446.5,443.8 Q452.5,446.1 458.5,443.8" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><circle cx="452.5" cy="358.3" r="6.6" fill="url(#wc)" stroke="#6b4f33" stroke-width=".6"/><path d="M446.5,358.3 Q452.5,360.6 458.5,358.3" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><circle cx="452.5" cy="289.9" r="6.6" fill="url(#wa)" stroke="#6b4f33" stroke-width=".6"/><path d="M446.5,289.9 Q452.5,292.2 458.5,289.9" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><circle cx="452.5" cy="238.6" r="6.6" fill="url(#wb)" stroke="#6b4f33" stroke-width=".6"/><path d="M446.5,238.6 Q452.5,240.9 458.5,238.6" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><circle cx="452.5" cy="204.4" r="6.6" fill="url(#wc)" stroke="#6b4f33" stroke-width=".6"/><path d="M446.5,204.4 Q452.5,206.7 458.5,204.4" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><line x1="500.0" y1="136.0" x2="500.0" y2="820.0" stroke="#5d5850" stroke-width="0.9"/><rect x="497.0" y="136.0" width="6" height="5" fill="#2a2825"/><rect x="497.0" y="815.0" width="6" height="5" fill="#2a2825"/><circle cx="500.0" cy="734.5" r="6.6" fill="url(#wb)" stroke="#6b4f33" stroke-width=".6"/><path d="M494.0,734.5 Q500.0,736.8 506.0,734.5" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><circle cx="500.0" cy="614.8" r="6.6" fill="url(#wc)" stroke="#6b4f33" stroke-width=".6"/><path d="M494.0,614.8 Q500.0,617.1 506.0,614.8" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><circle cx="500.0" cy="580.6" r="6.6" fill="url(#wa)" stroke="#6b4f33" stroke-width=".6"/><path d="M494.0,580.6 Q500.0,582.9 506.0,580.6" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><circle cx="500.0" cy="460.9" r="6.6" fill="url(#wb)" stroke="#6b4f33" stroke-width=".6"/><path d="M494.0,460.9 Q500.0,463.2 506.0,460.9" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><circle cx="500.0" cy="392.5" r="6.6" fill="url(#wc)" stroke="#6b4f33" stroke-width=".6"/><path d="M494.0,392.5 Q500.0,394.8 506.0,392.5" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><circle cx="500.0" cy="324.1" r="6.6" fill="url(#wa)" stroke="#6b4f33" stroke-width=".6"/><path d="M494.0,324.1 Q500.0,326.4 506.0,324.1" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><line x1="547.5" y1="136.0" x2="547.5" y2="820.0" stroke="#5d5850" stroke-width="0.9"/><rect x="544.5" y="136.0" width="6" height="5" fill="#2a2825"/><rect x="544.5" y="815.0" width="6" height="5" fill="#2a2825"/><circle cx="547.5" cy="631.9" r="6.6" fill="url(#wc)" stroke="#6b4f33" stroke-width=".6"/><path d="M541.5,631.9 Q547.5,634.2 553.5,631.9" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><circle cx="547.5" cy="426.7" r="6.6" fill="url(#wa)" stroke="#6b4f33" stroke-width=".6"/><path d="M541.5,426.7 Q547.5,429.0 553.5,426.7" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><circle cx="547.5" cy="324.1" r="6.6" fill="url(#wb)" stroke="#6b4f33" stroke-width=".6"/><path d="M541.5,324.1 Q547.5,326.4 553.5,324.1" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><circle cx="547.5" cy="307.0" r="6.6" fill="url(#wc)" stroke="#6b4f33" stroke-width=".6"/><path d="M541.5,307.0 Q547.5,309.3 553.5,307.0" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><line x1="167.5" y1="864.0" x2="215.0" y2="864.0" stroke="#3b4a8c" stroke-width="0.8"/><line x1="167.5" y1="859.0" x2="167.5" y2="869.0" stroke="#3b4a8c" stroke-width="0.8"/><line x1="215.0" y1="859.0" x2="215.0" y2="869.0" stroke="#3b4a8c" stroke-width="0.8"/><line x1="164.0" y1="867.5" x2="171.0" y2="860.5" stroke="#3b4a8c" stroke-width="1.3"/><line x1="211.5" y1="867.5" x2="218.5" y2="860.5" stroke="#3b4a8c" stroke-width="1.3"/><text x="191.2" y="858.0" font-family="Manrope,Arial,sans-serif" font-size="11" font-weight="600" fill="#3b4a8c" text-anchor="middle">per C1</text><line x1="167.5" y1="892.0" x2="547.5" y2="892.0" stroke="#3b4a8c" stroke-width="0.8"/><line x1="167.5" y1="887.0" x2="167.5" y2="897.0" stroke="#3b4a8c" stroke-width="0.8"/><line x1="547.5" y1="887.0" x2="547.5" y2="897.0" stroke="#3b4a8c" stroke-width="0.8"/><line x1="164.0" y1="895.5" x2="171.0" y2="888.5" stroke="#3b4a8c" stroke-width="1.3"/><line x1="544.0" y1="895.5" x2="551.0" y2="888.5" stroke="#3b4a8c" stroke-width="1.3"/><text x="357.5" y="886.0" font-family="Manrope,Arial,sans-serif" font-size="11" font-weight="600" fill="#3b4a8c" text-anchor="middle">2000 bay, 9 cables</text><line x1="631.0" y1="136.0" x2="631.0" y2="820.0" stroke="#3b4a8c" stroke-width="0.8"/><line x1="626.0" y1="136.0" x2="636.0" y2="136.0" stroke="#3b4a8c" stroke-width="0.8"/><line x1="626.0" y1="820.0" x2="636.0" y2="820.0" stroke="#3b4a8c" stroke-width="0.8"/><line x1="627.5" y1="139.5" x2="634.5" y2="132.5" stroke="#3b4a8c" stroke-width="1.3"/><line x1="627.5" y1="823.5" x2="634.5" y2="816.5" stroke="#3b4a8c" stroke-width="1.3"/><text x="624.0" y="478.0" font-family="Manrope,Arial,sans-serif" font-size="11" font-weight="600" fill="#3b4a8c" text-anchor="middle" transform="rotate(-90 624.0 478.0)">3600 floor to ceiling</text><line x1="601.0" y1="734.5" x2="601.0" y2="820.0" stroke="#3b4a8c" stroke-width="0.8"/><line x1="596.0" y1="734.5" x2="606.0" y2="734.5" stroke="#3b4a8c" stroke-width="0.8"/><line x1="596.0" y1="820.0" x2="606.0" y2="820.0" stroke="#3b4a8c" stroke-width="0.8"/><line x1="597.5" y1="738.0" x2="604.5" y2="731.0" stroke="#3b4a8c" stroke-width="1.3"/><line x1="597.5" y1="823.5" x2="604.5" y2="816.5" stroke="#3b4a8c" stroke-width="1.3"/><text x="594.0" y="777.2" font-family="Manrope,Arial,sans-serif" font-size="11" font-weight="600" fill="#3b4a8c" text-anchor="middle" transform="rotate(-90 594.0 777.2)">450 clear</text><circle cx="191.2" cy="459.0" r="11" fill="#3b4a8c"/><text x="191.2" y="463.0" font-family="Manrope,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#fbfaf6" text-anchor="middle">C1</text><line x1="167.5" y1="459.0" x2="215.0" y2="459.0" stroke="#3b4a8c" stroke-width="0.8" stroke-dasharray="3 3"/><circle cx="421.0" cy="326.0" r="11" fill="#3b4a8c"/><text x="421.0" y="330.0" font-family="Manrope,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#fbfaf6" text-anchor="middle">C2</text><circle cx="326.0" cy="796.0" r="11" fill="#3b4a8c"/><text x="326.0" y="800.0" font-family="Manrope,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#fbfaf6" text-anchor="middle">C3</text><circle cx="516.0" cy="164.5" r="11" fill="#3b4a8c"/><text x="516.0" y="168.5" font-family="Manrope,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#fbfaf6" text-anchor="middle">C4</text><text x="700.0" y="62.0" font-family="Playfair Display,Georgia,serif" font-size="20" font-weight="600" fill="#2a2825" text-anchor="start">Bead and cable</text><text x="700.0" y="82.0" font-family="Manrope,Arial,sans-serif" font-size="11.5" font-weight="500" fill="#8f897f" text-anchor="start">Enlarged, about 1 : 2</text><line x1="860.0" y1="150.0" x2="860.0" y2="540.0" stroke="#5d5850" stroke-width="1.6"/><circle cx="860.0" cy="220.0" r="46.5" fill="url(#wa)" stroke="#6b4f33" stroke-width=".6"/><path d="M817.2,220.0 Q860.0,236.3 902.8,220.0" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><circle cx="860.0" cy="315.0" r="46.5" fill="url(#wb)" stroke="#6b4f33" stroke-width=".6"/><path d="M817.2,315.0 Q860.0,331.3 902.8,315.0" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><circle cx="860.0" cy="410.0" r="46.5" fill="url(#wc)" stroke="#6b4f33" stroke-width=".6"/><path d="M817.2,410.0 Q860.0,426.3 902.8,410.0" fill="none" stroke="#6b4f33" stroke-opacity=".35" stroke-width=".6"/><rect x="852" y="462" width="16" height="22" rx="2" fill="#2a2825"/><circle cx="881" cy="473" r="2.4" fill="#fbfaf6" stroke="#2a2825"/><line x1="892.5" y1="187.4" x2="970.0" y2="190.0" stroke="#8f897f" stroke-width="0.6"/><circle cx="892.5" cy="187.4" r="2" fill="#2a2825"/><text x="976.0" y="194.0" font-family="Manrope,Arial,sans-serif" font-size="11.5" font-weight="500" fill="#2a2825" text-anchor="start">Ø60 turned beech bead</text><text x="976.0" y="208.0" font-family="Manrope,Arial,sans-serif" font-size="11" font-weight="500" fill="#8f897f" text-anchor="start">clear matt water-based sealer</text><line x1="860.0" y1="170.0" x2="970.0" y2="160.0" stroke="#8f897f" stroke-width="0.6"/><circle cx="860.0" cy="170.0" r="2" fill="#2a2825"/><text x="976.0" y="164.0" font-family="Manrope,Arial,sans-serif" font-size="11.5" font-weight="500" fill="#2a2825" text-anchor="start">Ø3 stainless wire rope, 7×7</text><line x1="868.0" y1="473.0" x2="970.0" y2="473.0" stroke="#8f897f" stroke-width="0.6"/><circle cx="868.0" cy="473.0" r="2" fill="#2a2825"/><text x="976.0" y="477.0" font-family="Manrope,Arial,sans-serif" font-size="11.5" font-weight="500" fill="#2a2825" text-anchor="start">Stainless crimp stop below each</text><text x="976.0" y="490.0" font-family="Manrope,Arial,sans-serif" font-size="11" font-weight="500" fill="#8f897f" text-anchor="start">bead, so it cannot slide or spin off</text><line x1="906.5" y1="315.0" x2="970.0" y2="315.0" stroke="#8f897f" stroke-width="0.6"/><circle cx="906.5" cy="315.0" r="2" fill="#2a2825"/><text x="976.0" y="319.0" font-family="Manrope,Arial,sans-serif" font-size="11.5" font-weight="500" fill="#2a2825" text-anchor="start">Bored Ø4, cable passes through</text><circle cx="790.0" cy="315.0" r="11" fill="#3b4a8c"/><text x="790.0" y="319.0" font-family="Manrope,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#fbfaf6" text-anchor="middle">C2</text><line x1="802.0" y1="315.0" x2="809.5" y2="315.0" stroke="#3b4a8c" stroke-width="0.8" stroke-dasharray="3 3"/><text x="700.0" y="575.0" font-family="Playfair Display,Georgia,serif" font-size="20" font-weight="600" fill="#2a2825" text-anchor="start">Top and base fixing</text><text x="700.0" y="595.0" font-family="Manrope,Arial,sans-serif" font-size="11.5" font-weight="500" fill="#8f897f" text-anchor="start">About 1 : 5</text><rect x="770" y="600" width="180" height="26" fill="url(#hat)" stroke="#2a2825" stroke-width=".8"/><rect x="844" y="626" width="32" height="20" rx="3" fill="#d9d4ca" stroke="#2a2825"/><rect x="854" y="646" width="12" height="16" fill="#d9d4ca" stroke="#2a2825"/><line x1="860.0" y1="662.0" x2="860.0" y2="710.0" stroke="#5d5850" stroke-width="1.6"/><line x1="860.0" y1="712.0" x2="860.0" y2="742.0" stroke="#8f897f" stroke-width="1" stroke-dasharray="3 4"/><line x1="860.0" y1="744.0" x2="860.0" y2="780.0" stroke="#5d5850" stroke-width="1.6"/><circle cx="860" cy="788" r="8" fill="none" stroke="#2a2825" stroke-width="2"/><rect x="855" y="796" width="10" height="10" fill="#2a2825"/><rect x="770" y="806" width="180" height="30" fill="url(#conc)" stroke="#2a2825" stroke-width=".8"/><line x1="920.0" y1="613.0" x2="980.0" y2="604.0" stroke="#8f897f" stroke-width="0.6"/><circle cx="920.0" cy="613.0" r="2" fill="#2a2825"/><text x="986.0" y="608.0" font-family="Manrope,Arial,sans-serif" font-size="11.5" font-weight="500" fill="#2a2825" text-anchor="start">Slab above ceiling</text><line x1="876.0" y1="636.0" x2="980.0" y2="640.0" stroke="#8f897f" stroke-width="0.6"/><circle cx="876.0" cy="636.0" r="2" fill="#2a2825"/><text x="986.0" y="644.0" font-family="Manrope,Arial,sans-serif" font-size="11.5" font-weight="500" fill="#2a2825" text-anchor="start">Threaded tensioner, ceiling anchor</text><line x1="866.0" y1="790.0" x2="980.0" y2="790.0" stroke="#8f897f" stroke-width="0.6"/><circle cx="866.0" cy="790.0" r="2" fill="#2a2825"/><text x="986.0" y="794.0" font-family="Manrope,Arial,sans-serif" font-size="11.5" font-weight="500" fill="#2a2825" text-anchor="start">Eye bolt, chemically anchored</text><line x1="920.0" y1="822.0" x2="980.0" y2="826.0" stroke="#8f897f" stroke-width="0.6"/><circle cx="920.0" cy="822.0" r="2" fill="#2a2825"/><text x="986.0" y="830.0" font-family="Manrope,Arial,sans-serif" font-size="11.5" font-weight="500" fill="#2a2825" text-anchor="start">Floor slab</text><circle cx="790.0" cy="790.0" r="11" fill="#3b4a8c"/><text x="790.0" y="794.0" font-family="Manrope,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#fbfaf6" text-anchor="middle">C5</text></svg><figcaption>Bead screen: elevation, bead and cable, top and base fixing.</figcaption></figure>
+    <h3 class="codeh">Code and safety notes</h3>
+    <ol class="codes"><li><span class="t">C1</span><div><b>Head entrapment</b><p>Cable spacing is set so every opening stays outside the 89 to 230 mm (3.5 to 9 in) range, where a child’s body can pass through but the head can get stuck.</p><small>CPSC Public Playground Safety Handbook, Pub. 325, §3.3.1; ASTM F1487</small></div></li><li><span class="t">C2</span><div><b>Small parts and loose pieces</b><p>Ø60 beads are well over the 31.7 mm small-parts test cylinder, and a crimp stop holds every bead so none can slide off, spin loose or be pulled free.</p><small>16 CFR Part 1501 (small parts), used as the benchmark</small></div></li><li><span class="t">C3</span><div><b>Protruding objects</b><p>Every cable is anchored at the floor, so the screen can be detected by a cane. There are no free-hanging strands with a leading edge between 685 and 2030 mm.</p><small>2010 ADA Standards §307.2</small></div></li><li><span class="t">C4</span><div><b>Decorative materials</b><p>Timber beads and finishes are treated or certified to meet the fire code’s limits for decorative materials in a clinic.</p><small>IFC Chapter 8; NFPA 101 §10.3</small></div></li><li><span class="t">C5</span><div><b>Egress and anchorage</b><p>The screen sits outside the required egress width. Top and base anchors are sized for children leaning and pulling on the cables, and pull-tested on site.</p><small>IBC Chapter 10, means of egress</small></div></li></ol>
+    <p class="fine">Codes cited are U.S. model codes and federal guidelines, used as the benchmark for a children’s healthcare space; the local building and fire code governs where the clinic is built.</p>
+  </section>
+  <section class="two">
+    <h2>Outcome</h2>
+    <div><p>The clinic was completed in 2018, carried from code documentation through installation.</p></div>
+  </section>
+  <nav class="endnav"><a href="../../index.html#interiors">back to all interiors</a><a class="next" href="../san-francisco-proper/index.html"><small>next project</small><b>San Francisco Proper</b><span>Boutique Hotel</span></a></nav>
+</main>
+<footer class="wrap">Designed at TV Design Studios.</footer>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* drawing to rendering slider */
+document.querySelectorAll(".cmp").forEach(c=>{
+  const r=c.querySelector("input"),la=c.querySelector(".la"),lb=c.querySelector(".lb");
+  const set=v=>{c.style.setProperty("--x",v+"%");la.style.opacity=v<8?0:1;lb.style.opacity=v>92?0:1};
+  r.addEventListener("input",()=>set(+r.value));
+  const move=e=>{const b=c.getBoundingClientRect();const v=Math.max(0,Math.min(100,(e.clientX-b.left)/b.width*100));r.value=v;set(v)};
+  c.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.button!==0)return;c.setPointerCapture(e.pointerId);move(e);const mm=ev=>move(ev),up=()=>{c.removeEventListener("pointermove",mm);c.removeEventListener("pointerup",up)};c.addEventListener("pointermove",mm);c.addEventListener("pointerup",up)});
+});
+}
+</script>
+</body>
+</html>
